@@ -1,0 +1,5 @@
+<h1><%= @friend.name %></h1>
+
+<%= button_to "Back to Friends", friends_path, method: :get, class: "btn btn-secondary" %>
+<%= button_to "Edit", edit_friend_path(@friend), method: :get, class: "btn btn-secondary" %>
+<%= button_to "Delete", @friend, method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn btn-danger" %>

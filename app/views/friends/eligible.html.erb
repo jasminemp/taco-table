@@ -1,0 +1,33 @@
+<h1>Eligible Friends</h1>
+
+<div data-controller="eligible">
+	<div class="friend-list">
+		<div class="d-flex align-items-center mb-2">
+			<button data-action="click->eligible#selectAll" class="btn btn-outline-primary mr-2">Select All</button>
+			<button data-action="click->eligible#clearAll" class="btn btn-outline-secondary">Clear All</button>
+		</div>
+		<p>Select friends to add to the Selected list:</p>
+		<ul class="list-group">
+			<% @friends.each do |friend| %>
+				<li class="list-group-item">
+					<label class="mb-0">
+						<input type="checkbox" value="<%= friend.id %>" data-action="change->eligible#toggle" class="mr-2">
+						<%= friend.name %>
+					</label>
+				</li>
+			<% end %>
+		</ul>
+	</div>
+
+	<h2 class="mt-3">Selected</h2>
+	<ul data-eligible-target="list" class="list-group">
+		<!-- chosen friends will be appended here -->
+	</ul>
+
+	<div class="mt-3 d-flex align-items-center">
+		<button data-action="click->eligible#pickRandom" class="btn btn-success mr-3">Pick Random</button>
+		<div data-eligible-target="result" class="font-weight-bold"></div>
+	</div>
+</div>
+
+<%= button_to "Back to Friends", friends_path, method: :get, class: "btn btn-secondary mt-3" %>

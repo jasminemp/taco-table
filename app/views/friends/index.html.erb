@@ -1,0 +1,15 @@
+<h1>Taco Table</h1>
+
+<%= button_to "New Friend", new_friend_path, method: :get, class: "btn btn-primary" %>
+
+<div id="friends">
+    <% @friends.each do |friend| %>
+        <div>
+            <%= link_to friend.name, friend_path(friend.id) %>
+        </div>
+    <% end %>
+</div>
+
+<%= button_to "Eligible Friends", eligible_friends_path, method: :get, class: "btn btn-secondary" %>
+
+<%= button_to "Get Tacos", "https://www.tacobell.com/", method: :get, class: "btn btn-success ml-2", target: "_blank", rel: "noopener" %>
